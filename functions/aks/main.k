@@ -66,6 +66,14 @@ _items = [
                     vmSize = oxr.spec.parameters.nodes.instanceType
                     if oxr.spec.parameters.nodes?.availabilityZones:
                         zones = oxr.spec.parameters.nodes.availabilityZones
+                    # AKS sets maxSurge "10%" on a node pool created without
+                    # upgrade settings. provider-azure-containerservice < v3.0.0
+                    # never late-initializes it into defaultNodePool, so it plans
+                    # to remove it on every reconcile and PUTs the default node
+                    # pool in a loop (crossplane-contrib/provider-upjet-azure#1330,
+                    # fixed in v3.0.0). Declaring AKS's own default stops the loop
+                    # without changing the cluster.
+                    upgradeSettings.maxSurge = "10%"
                     vnetSubnetIdSelector.matchLabels = {
                         "azure.platform.upbound.io/network-id" = oxr.spec.parameters.id
                         "azure.platform.upbound.io/subnet-service-type" = "general"

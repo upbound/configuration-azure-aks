@@ -63,6 +63,9 @@ _items = [
                                 name = "default"
                                 nodeCount = 1
                                 vmSize = "Standard_B2s"
+                                upgradeSettings = {
+                                    maxSurge = "10%"
+                                }
                                 vnetSubnetIdSelector = {
                                     matchLabels = {
                                         "azure.platform.upbound.io/network-id" = "configuration-azure-aks"
@@ -296,6 +299,9 @@ _items = [
                                 name = "default"
                                 nodeCount = 1
                                 vmSize = "Standard_B2s"
+                                upgradeSettings = {
+                                    maxSurge = "10%"
+                                }
                                 zones = ["1", "2", "3"]
                             }
                         }
