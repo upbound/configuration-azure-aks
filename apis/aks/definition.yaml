@@ -109,6 +109,9 @@ spec:
                   identityPrincipalId:
                     description: Principal ID of the AKS cluster's SystemAssigned managed identity.
                     type: string
+                  nodeResourceGroup:
+                    description: Name of the resource group AKS creates for the cluster's nodes, load balancers and their public IPs.
+                    type: string
                   nodes:
                     description: Observed node configuration of the AKS cluster.
                     type: object
