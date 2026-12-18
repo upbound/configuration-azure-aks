@@ -46,6 +46,8 @@ _items = [
                 clusterName = ocds?.kubernetesCluster?.Resource?.metadata?.name
                 # SystemAssigned managed-identity principalId (single object on the MR, absent until reconciled)
                 identityPrincipalId = ocds?.kubernetesCluster?.Resource?.status?.atProvider?.identity?.principalId
+                # The AKS-managed node resource group (MC_...), where the cluster identity has rights from creation
+                nodeResourceGroup = ocds?.kubernetesCluster?.Resource?.status?.atProvider?.nodeResourceGroup
                 nodes = {
                     vmSize = ocds?.kubernetesCluster?.Resource?.status?.atProvider?.defaultNodePool?.vmSize
                 }
