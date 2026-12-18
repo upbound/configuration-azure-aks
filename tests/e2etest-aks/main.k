@@ -8,7 +8,7 @@ _items = [
         spec = {
             # Configure Crossplane for the test environment
             crossplane = {
-                version = "2.0.2-up.5"
+                version = "2.5.0-up.1"
                 autoUpgrade.channel = "Rapid"
             }
 
